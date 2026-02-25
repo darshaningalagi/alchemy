@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BC(A) College National Fest — STRANGE NIGHTS</title>
+  <meta name="description" content="National level fest at BCA College — a Stranger Things themed celebration with events, workshops, competitions, and a night to remember." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rubik+Mono+One&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg0:#06070a;
+      --bg1:#090913;
+      --red:#ff2a2a;
+      --red2:#ff4d4d;
+      --neon:#ff1f3d;
+      --cyan:#38bdf8;
+      --text:#e7e7ef;
+      --muted:#a9a9c0;
+      --card: rgba(255,255,255,.06);
+      --stroke: rgba(255,255,255,.10);
+      --shadow: 0 24px 90px rgba(0,0,0,.55);
+    }
+    html { scroll-behavior: smooth; }
+    body{
+      background-image: url("main_d.jpeg");
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      overflow-x: hidden;
+      background-size: cover;
+    background-position: center;
+    background-attachment: fixed; 
+    background-repeat: no-repeat;
+
+    }
+
+    /* Grain + vignette */
+    .grain::before{
+      content:"";
+      position: fixed;
+      inset: 0;
+      pointer-events:none;
+      background-image:
+        radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px);
+      background-size: 3px 3px;
+      opacity:.12;
+      mix-blend-mode: overlay;
+      filter: contrast(120%);
+      z-index: 1;
+    }
+    .grain::after{
+      content:"";
+      position: fixed;
+      inset: 0;
+      pointer-events:none;
+      background: radial-gradient(60% 60% at 50% 35%, transparent 35%, rgba(0,0,0,.75) 100%);
+      z-index: 2;
+    }
+
+    /* Stars canvas behind */
+    #stars{
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      opacity: .8;
+    }
+
+    /* Neon / glitch title */
+    .title-font{ font-family: "Rubik Mono One", system-ui; letter-spacing: .04em; }
+    .neon{
+      text-shadow:
+        0 0 10px rgba(255, 31, 61, .35),
+        0 0 22px rgba(255, 31, 61, .25),
+        0 0 40px rgba(255, 31, 61, .18);
+    }
+    .glitch{
+      position: relative;
+      display: inline-block;
+      isolation: isolate;
+    }
+    .glitch::before,
+    .glitch::after{
+      content: attr(data-text);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      overflow: hidden;
+      clip-path: inset(0 0 0 0);
+      opacity: .85;
+      mix-blend-mode: screen;
+      z-index: -1;
+    }
+    .glitch::before{
+      transform: translate(2px, 0);
+      color: rgba(56, 189, 248, .9);
+      animation: glitchShift 2.8s infinite linear;
+    }
+    .glitch::after{
+      transform: translate(-2px, 0);
+      color: rgba(255, 42, 42, .9);
+      animation: glitchShift 2.1s infinite linear reverse;
+    }
+    @keyframes glitchShift{
+      0%{ clip-path: inset(0 0 92% 0); transform: translate(2px, -1px); opacity: .6; }
+      8%{ clip-path: inset(20% 0 35% 0); transform: translate(-1px, 1px); opacity: .9; }
+      16%{ clip-path: inset(55% 0 20% 0); transform: translate(3px, 0); opacity: .65; }
+      24%{ clip-path: inset(12% 0 70% 0); transform: translate(-3px, -1px); opacity: .8; }
+      32%{ clip-path: inset(75% 0 8% 0); transform: translate(1px, 2px); opacity: .6; }
+      40%{ clip-path: inset(0 0 0 0); transform: translate(2px, 0); opacity: .35; }
+      100%{ clip-path: inset(0 0 0 0); transform: translate(2px, 0); opacity: .35; }
+    }
+
+    /* Flicker */
+    .flicker{
+      animation: flicker 6s infinite;
+    }
+    @keyframes flicker{
+      0%, 100%{ opacity: 1; }
+      2%{ opacity: .85; }
+      3%{ opacity: 1; }
+      7%{ opacity: .9; }
+      8%{ opacity: 1; }
+      11%{ opacity: .75; }
+      12%{ opacity: 1; }
+      43%{ opacity: .92; }
+      44%{ opacity: 1; }
+      67%{ opacity: .86; }
+      68%{ opacity: 1; }
+    }
+
+    /* Cards */
+    .glass{
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 22px 80px rgba(0,0,0,.45);
+      backdrop-filter: blur(10px);
+    }
+    .chip{
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .btn{
+      position: relative;
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(255,31,61,.22), rgba(255,31,61,.10));
+      box-shadow: 0 18px 65px rgba(255,31,61,.15);
+      transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      box-shadow: 0 22px 75px rgba(255,31,61,.22);
+      filter: brightness(1.07);
+    }
+    .btn:active{ transform: translateY(0); }
+
+    .btn-ghost{
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.04);
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+    }
+    .btn-ghost:hover{ transform: translateY(-1px); background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.18); }
+
+    /* Section divider line */
+    .divider{
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.16), transparent);
+    }
+
+    /* Sticky nav backdrop */
+    .nav-blur{
+      background: rgba(6, 7, 10, .58);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,.10);
+    }
+
+    /* Upside Down toggle effect */
+    .upside{
+      transform: rotateX(180deg);
+      filter: hue-rotate(25deg) saturate(1.05) contrast(1.05);
+    }
+    .upside *{ transform: rotateX(180deg); } /* keep text readable */
+    .upside .invert-only{ transform: rotateX(180deg) !important; } /* opt-out */
+
+    /* Form inputs */
+    .field{
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.12);
+      outline: none;
+    }
+    .field:focus{
+      border-color: rgba(255,31,61,.55);
+      box-shadow: 0 0 0 4px rgba(255,31,61,.18);
+    }
+
+    /* Modal */
+    .modal{
+      position: fixed;
+      inset: 0;
+      display: none;
+      z-index: 60;
+    }
+    .modal.open{ display: block; }
+    .modal .backdrop{
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,.72);
+      backdrop-filter: blur(8px);
+    }
+    .modal .panel{
+      position: relative;
+      max-width: 720px;
+      margin: 6vh auto;
+      z-index: 1;
+    }
+
+    /* Reduce motion */
+    @media (max-width: 768px){
+        body{
+            background-image: url("main_m.jpeg");
+            background-attachment: fixed; 
+        }
+      html { scroll-behavior: auto; }
+      .glitch::before, .glitch::after, .flicker { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="grain">
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <header id="top" class="relative z-10">
+    <nav class="nav-blur fixed top-0 left-0 right-0 z-50">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex h-16 items-center justify-between">
+          <a href="#top" class="flex items-center gap-3">
+            <div class="h-9 w-9 rounded-xl glass flex items-center justify-center">
+              <span class="title-font text-[12px] tracking-wider text-white/90">BCA</span>
+            </div>
+            <div class="leading-tight">
+              <div class="text-sm font-semibold text-white/90">National Fest</div>
+              <div class="text-xs text-white/60 -mt-0.5">STRANGE NIGHTS</div>
+            </div>
+          </a>
+
+          <div class="hidden md:flex items-center gap-6 text-sm text-white/70">
+            <a class="hover:text-white transition" href="#about">About</a>
+            <a class="hover:text-white transition" href="#events">Events</a>
+            <a class="hover:text-white transition" href="#schedule">Schedule</a>
+            <a class="hover:text-white transition" href="#faq">FAQ</a>
+            <a class="hover:text-white transition" href="#contact">Contact</a>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="btnUpside" class="btn-ghost rounded-xl px-3 py-2 text-xs sm:text-sm text-white/80" title="Toggle Upside Down">
+              Upside Down
+            </button>
+            <button id="btnRegisterTop" class="btn rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold text-white">
+              Register
+            </button>
+            <button id="btnMenu" class="md:hidden btn-ghost rounded-xl p-2" aria-label="Open menu">
+              <svg class="h-5 w-5 text-white/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="mobileMenu" class="md:hidden hidden border-t border-white/10">
+        <div class="mx-auto max-w-7xl px-4 py-3 flex flex-col gap-2 text-sm text-white/70">
+          <a class="py-2 hover:text-white" href="#about">About</a>
+          <a class="py-2 hover:text-white" href="#events">Events</a>
+          <a class="py-2 hover:text-white" href="#schedule">Schedule</a>
+          <a class="py-2 hover:text-white" href="#faq">FAQ</a>
+          <a class="py-2 hover:text-white" href="#contact">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <section class="relative pt-28 sm:pt-32 pb-14 sm:pb-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div class="lg:col-span-7">
+            <div class="inline-flex items-center gap-2 rounded-full chip px-3 py-1.5 text-xs text-white/70">
+              <span class="inline-block h-2 w-2 rounded-full bg-red-500 shadow-[0_0_18px_rgba(255,31,61,.7)]"></span>
+              National Level Fest • BCA College • 2 Days
+            </div>
+
+            <h1 class="mt-5 title-font text-4xl sm:text-5xl lg:text-6xl leading-[1.05] neon flicker">
+              <span class="glitch" data-text="STRANGE NIGHTS">STRANGE NIGHTS</span>
+            </h1>
+            <p class="mt-5 text-base sm:text-lg text-white/70 max-w-2xl">
+              Step into Hawkins-inspired chaos: competitions, workshops, cultural nights, tech quests, and an Upside Down experience — all under one roof.
+            </p>
+
+            <div class="mt-6 flex flex-col sm:flex-row gap-3 sm:items-center">
+              <button id="btnRegisterHero" class="btn rounded-2xl px-5 py-3 font-semibold text-white">
+                Claim Your Pass
+              </button>
+              <a href="#events" class="btn-ghost rounded-2xl px-5 py-3 font-semibold text-white/85 text-center">
+                Explore Events
+              </a>
+            </div>
+
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl">
+              <div class="glass rounded-2xl p-4">
+                <div class="text-xs text-white/60">Venue</div>
+                <div class="mt-1 font-semibold">BCA College Campus</div>
+              </div>
+              <div class="glass rounded-2xl p-4">
+                <div class="text-xs text-white/60">Dates</div>
+                <div class="mt-1 font-semibold"><span id="festDates">Mar 22–23</span></div>
+              </div>
+              <div class="glass rounded-2xl p-4">
+                <div class="text-xs text-white/60">Starts In</div>
+                <div class="mt-1 font-semibold tabular-nums" id="countdown">--d --h --m --s</div>
+              </div>
+            </div>
+
+            <div class="mt-8 flex flex-wrap gap-2 text-xs text-white/60">
+              <span class="chip rounded-full px-3 py-1.5">Tech + Cultural</span>
+              <span class="chip rounded-full px-3 py-1.5">National Participation</span>
+              <span class="chip rounded-full px-3 py-1.5">Certificates & Prizes</span>
+              <span class="chip rounded-full px-3 py-1.5">After-movie</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="glass rounded-3xl p-5 sm:p-6 relative overflow-hidden">
+              <div class="absolute -top-24 -right-24 h-64 w-64 rounded-full bg-red-500/20 blur-3xl"></div>
+              <div class="absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-sky-400/15 blur-3xl"></div>
+
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <div class="text-xs text-white/60">Featured</div>
+                  <div class="mt-1 text-lg font-semibold">Hawkins Quest (Campus Hunt)</div>
+                  <div class="mt-1 text-sm text-white/70">Decode clues, survive the Upside Down, win big.</div>
+                </div>
+                <div class="chip rounded-2xl px-3 py-2 text-xs text-white/80 whitespace-nowrap">
+                  Team Event
+                </div>
+              </div>
+
+              <div class="mt-5 grid grid-cols-2 gap-3">
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                  <div class="text-xs text-white/60">Prize Pool</div>
+                  <div class="mt-1 font-semibold">₹50,000+</div>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                  <div class="text-xs text-white/60">Passes</div>
+                  <div class="mt-1 font-semibold">Limited</div>
+                </div>
+              </div>
+
+              <div class="mt-5 divider"></div>
+
+              <div class="mt-5">
+                <div class="flex items-center justify-between">
+                  <div class="text-sm font-semibold">Build your fest plan</div>
+                  <button id="btnAddToPlan" class="btn-ghost rounded-xl px-3 py-2 text-xs text-white/80">Quick Planner</button>
+                </div>
+
+                <div class="mt-3 grid gap-2">
+                  <label class="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/5 p-3 cursor-pointer hover:bg-white/6 transition">
+                    <div class="flex items-center gap-3">
+                      <input class="accent-red-500" type="checkbox" id="planTech" checked>
+                      <div>
+                        <div class="text-sm font-medium">Tech Arena</div>
+                        <div class="text-xs text-white/60">Coding, UI, Debug, AI</div>
+                      </div>
+                    </div>
+                    <span class="text-xs text-white/60">Day 1</span>
+                  </label>
+
+                  <label class="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/5 p-3 cursor-pointer hover:bg-white/6 transition">
+                    <div class="flex items-center gap-3">
+                      <input class="accent-red-500" type="checkbox" id="planCulture" checked>
+                      <div>
+                        <div class="text-sm font-medium">Culture Night</div>
+                        <div class="text-xs text-white/60">Bands, dance, stage</div>
+                      </div>
+                    </div>
+                    <span class="text-xs text-white/60">Day 1</span>
+                  </label>
+
+                  <label class="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/5 p-3 cursor-pointer hover:bg-white/6 transition">
+                    <div class="flex items-center gap-3">
+                      <input class="accent-red-500" type="checkbox" id="planHunt">
+                      <div>
+                        <div class="text-sm font-medium">Hawkins Quest</div>
+                        <div class="text-xs text-white/60">Treasure hunt</div>
+                      </div>
+                    </div>
+                    <span class="text-xs text-white/60">Day 2</span>
+                  </label>
+                </div>
+
+                <div class="mt-4 rounded-2xl border border-white/10 bg-white/5 p-4">
+                  <div class="text-xs text-white/60">Your Plan</div>
+                  <div class="mt-1 text-sm text-white/85" id="planSummary">Tech Arena • Culture Night</div>
+                </div>
+
+                <div class="mt-4 flex gap-3">
+                  <button id="btnGetPassCard" class="btn rounded-2xl px-4 py-3 font-semibold text-white flex-1">Get Fest Pass</button>
+                  <a href="#schedule" class="btn-ghost rounded-2xl px-4 py-3 font-semibold text-white/85 text-center">Schedule</a>
+                </div>
+
+                <p class="mt-3 text-xs text-white/55">Theme note: This is a fan-inspired design for a college event page.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-14 divider"></div>
+
+        <div class="mt-10 grid md:grid-cols-3 gap-4">
+          <div class="glass rounded-3xl p-6">
+            <div class="text-xs text-white/60">Experience</div>
+            <div class="mt-2 text-lg font-semibold">Immersive Stranger Theme</div>
+            <p class="mt-2 text-sm text-white/70">Neon signage, retro arcade corners, upside-down visuals, and photo zones.</p>
+          </div>
+          <div class="glass rounded-3xl p-6">
+            <div class="text-xs text-white/60">Opportunities</div>
+            <div class="mt-2 text-lg font-semibold">Workshops + Talks</div>
+            <p class="mt-2 text-sm text-white/70">Learn from industry mentors: design, web, security, and AI basics.</p>
+          </div>
+          <div class="glass rounded-3xl p-6">
+            <div class="text-xs text-white/60">Rewards</div>
+            <div class="mt-2 text-lg font-semibold">Prizes + Certificates</div>
+            <p class="mt-2 text-sm text-white/70">Win cash prizes, goodies, and certification for every registered event.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <main class="relative z-10">
+    <section id="about" class="py-14 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex items-end justify-between gap-6 flex-wrap">
+          <div>
+            <h2 class="title-font text-2xl sm:text-3xl neon">About the Fest</h2>
+            <p class="mt-3 text-white/70 max-w-2xl">
+              STRANGE NIGHTS is BCA College’s national level fest blending technology, creativity, and culture — with a Hawkins-like twist.
+            </p>
+          </div>
+          <div class="flex gap-2">
+            <a href="#contact" class="btn-ghost rounded-2xl px-4 py-2.5 text-sm font-semibold text-white/85">Sponsorship</a>
+            <button id="btnRegisterAbout" class="btn rounded-2xl px-4 py-2.5 text-sm font-semibold text-white">Register Now</button>
+          </div>
+        </div>
+
+        <div class="mt-8 grid lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-7 glass rounded-3xl p-6 sm:p-8">
+            <div class="flex items-center gap-3">
+              <div class="h-10 w-10 rounded-2xl bg-red-500/15 border border-red-500/25 flex items-center justify-center">
+                <svg class="h-5 w-5 text-red-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2l3 7h7l-5.5 4 2.5 7-7-4.5L5 20l2.5-7L2 9h7l3-7z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="text-sm font-semibold">What makes it “Strange”?</div>
+                <div class="text-xs text-white/60">A cinematic vibe with interactive moments</div>
+              </div>
+            </div>
+
+            <div class="mt-6 grid sm:grid-cols-2 gap-4">
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+                <div class="text-sm font-semibold">Upside Down Zones</div>
+                <p class="mt-2 text-sm text-white/70">Installations, eerie lighting, and “portal” corners across campus.</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+                <div class="text-sm font-semibold">Retro Arcade Aesthetic</div>
+                <p class="mt-2 text-sm text-white/70">Neon gradients, 80s energy, and photo spots.</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+                <div class="text-sm font-semibold">Live Scoreboards</div>
+                <p class="mt-2 text-sm text-white/70">Track event standings and highlights through the day.</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+                <div class="text-sm font-semibold">Community First</div>
+                <p class="mt-2 text-sm text-white/70">Meet teams from across the country and collaborate.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 glass rounded-3xl p-6 sm:p-8">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <div class="text-xs text-white/60">Highlights</div>
+                <div class="mt-1 text-lg font-semibold">Main Stage • Tech Arena • Creator Lab</div>
+              </div>
+              <div class="chip rounded-2xl px-3 py-2 text-xs text-white/80">National Level</div>
+            </div>
+
+            <div class="mt-6 space-y-3">
+              <div class="flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 p-4">
+                <div>
+                  <div class="text-sm font-semibold">College Teams</div>
+                  <div class="text-xs text-white/60">Across states</div>
+                </div>
+                <div class="text-sm font-semibold tabular-nums">60+</div>
+              </div>
+              <div class="flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 p-4">
+                <div>
+                  <div class="text-sm font-semibold">Events</div>
+                  <div class="text-xs text-white/60">Tech, cultural, fun</div>
+                </div>
+                <div class="text-sm font-semibold tabular-nums">20+</div>
+              </div>
+              <div class="flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 p-4">
+                <div>
+                  <div class="text-sm font-semibold">Workshops</div>
+                  <div class="text-xs text-white/60">Hands-on</div>
+                </div>
+                <div class="text-sm font-semibold tabular-nums">6</div>
+              </div>
+            </div>
+
+            <div class="mt-6 rounded-2xl border border-white/10 bg-gradient-to-b from-white/6 to-white/3 p-5">
+              <div class="text-sm font-semibold">Theme Dress Code (Optional)</div>
+              <p class="mt-2 text-sm text-white/70">Retro 80s, varsity jackets, neon accents. Keep it comfortable for events.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="events" class="py-14 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex items-end justify-between gap-6 flex-wrap">
+          <div>
+            <h2 class="title-font text-2xl sm:text-3xl neon">Events Lineup</h2>
+            <p class="mt-3 text-white/70 max-w-2xl">Pick your missions — from coding to culture. Build points for your team.</p>
+          </div>
+          <div class="flex gap-2">
+            <button id="filterAll" class="chip rounded-2xl px-4 py-2 text-sm text-white/80 border border-white/15">All</button>
+            <button id="filterTech" class="chip rounded-2xl px-4 py-2 text-sm text-white/60 hover:text-white/80 transition border border-white/10">Tech</button>
+            <button id="filterCulture" class="chip rounded-2xl px-4 py-2 text-sm text-white/60 hover:text-white/80 transition border border-white/10">Cultural</button>
+            <button id="filterFun" class="chip rounded-2xl px-4 py-2 text-sm text-white/60 hover:text-white/80 transition border border-white/10">Fun</button>
+          </div>
+        </div>
+
+        <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4" id="eventGrid">
+          <article class="event-card glass rounded-3xl p-6" data-cat="tech">
+            <div class="flex items-center justify-between">
+              <div class="chip rounded-full px-3 py-1.5 text-xs text-white/75">Tech</div>
+              <div class="text-xs text-white/55">Solo / Duo</div>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold">Code Red Sprint</h3>
+            <p class="mt-2 text-sm text-white/70">Fast-paced coding rounds with escalating difficulty.</p>
+            <div class="mt-4 flex items-center justify-between text-xs text-white/60">
+              <span>90 mins</span><span>₹ Prizes</span>
+            </div>
+          </article>
+
+          <article class="event-card glass rounded-3xl p-6" data-cat="tech">
+            <div class="flex items-center justify-between">
+              <div class="chip rounded-full px-3 py-1.5 text-xs text-white/75">Tech</div>
+              <div class="text-xs text-white/55">Team</div>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold">UI/UX Arcade</h3>
+            <p class="mt-2 text-sm text-white/70">Design a retro-inspired interface with modern UX.</p>
+            <div class="mt-4 flex items-center justify-between text-xs text-white/60">
+              <span>2 hrs</span><span>Certificates</span>
+            </div>
+          </article>
+
+          <article class="event-card glass rounded-3xl p-6" data-cat="tech">
+            <div class="flex items-center justify-between">
+              <div class="chip rounded-full px-3 py-1.5 text-xs text-white/75">Tech</div>
+              <div class="text-xs text-white/55">Solo</div>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold">Debug the Demogorgon</h3>
+            <p class="mt-2 text-sm text-white/70">Find and fix bugs under time pressure.</p>
+            <div class="mt-4 flex items-center justify-between text-xs text-white/60">
+              <span>60 mins</span><span>Merch</span>
+            </div>
+          </article>
+
+          <article class="event-card glass rounded-3xl p-6" data-cat="culture">
+            <div class="flex items-center justify-between">
+              <div class="chip rounded-full px-3 py-1.5 text-xs text-white/75">Cultural</div>
+              <div class="text-xs text-white/55">Team</div>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold">Stage Storm</h3>
+            <p class="mt-2 text-sm text-white/70">Dance & performance night with cinematic lighting.</p>
+            <div class="mt-4 flex items-center justify-between text-xs text-white/60">
+              <span>Main Stage</span><span>Live</span>
+            </div>
+          </article>
+
+          <article class="event-card glass rounded-3xl p-6" data-cat="culture">
+            <div class="flex items-center justify-between">
+              <div class="chip rounded-full px-3 py-1.5 text-xs text-white/75">Cultural</div>
+              <div class="text-xs text-white/55">Band</div>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold">Neon Jam</h3>
+            <p class="mt-2 text-sm text-white/70">Battle of bands with retro covers & originals.</p>
+            <div class="mt-4 flex items-center justify-between text-xs text-white/60">
+              <span>Night</span><span>Audience Vote</span>
+            </div>
+          </article>
+
+          <article class="event-card glass rounded-3xl p-6" data-cat="fun">
+            <div class="flex items-center justify-between">
+              <div class="chip rounded-full px-3 py-1.5 text-xs text-white/75">Fun</div>
+              <div class="text-xs text-white/55">Team</div>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold">Hawkins Quest</h3>
+            <p class="mt-2 text-sm text-white/70">Campus hunt with puzzles, clues, and “portal” checkpoints.</p>
+            <div class="mt-4 flex items-center justify-between text-xs text-white/60">
+              <span>2–3 hrs</span><span>Grand Prize</span>
+            </div>
+          </article>
+
+          <article class="event-card glass rounded-3xl p-6" data-cat="fun">
+            <div class="flex items-center justify-between">
+              <div class="chip rounded-full px-3 py-1.5 text-xs text-white/75">Fun</div>
+              <div class="text-xs text-white/55">Solo</div>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold">Retro Reels</h3>
+            <p class="mt-2 text-sm text-white/70">Short reel contest: 30 seconds of 80s vibe.</p>
+            <div class="mt-4 flex items-center justify-between text-xs text-white/60">
+              <span>Online</span><span>Best Edit</span>
+            </div>
+          </article>
+
+          <article class="event-card glass rounded-3xl p-6" data-cat="tech">
+            <div class="flex items-center justify-between">
+              <div class="chip rounded-full px-3 py-1.5 text-xs text-white/75">Tech</div>
+              <div class="text-xs text-white/55">Team</div>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold">Mini Hack (6H)</h3>
+            <p class="mt-2 text-sm text-white/70">Build a useful project with a surprise “Upside Down” twist.</p>
+            <div class="mt-4 flex items-center justify-between text-xs text-white/60">
+              <span>6 hrs</span><span>Mentors</span>
+            </div>
+          </article>
+
+          <article class="event-card glass rounded-3xl p-6" data-cat="culture">
+            <div class="flex items-center justify-between">
+              <div class="chip rounded-full px-3 py-1.5 text-xs text-white/75">Cultural</div>
+              <div class="text-xs text-white/55">Solo</div>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold">Cosplay: Hawkins Edition</h3>
+            <p class="mt-2 text-sm text-white/70">Bring your best character-inspired look (originality counts).</p>
+            <div class="mt-4 flex items-center justify-between text-xs text-white/60">
+              <span>Ramp Walk</span><span>Judges</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="mt-10 glass rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <div class="text-xs text-white/60">Need the complete list?</div>
+            <div class="mt-1 text-lg font-semibold">Download brochure & rules (sample)</div>
+            <p class="mt-2 text-sm text-white/70">Replace with your official PDF link when ready.</p>
+          </div>
+          <div class="flex gap-3">
+            <button id="btnBrochure" class="btn-ghost rounded-2xl px-5 py-3 font-semibold text-white/85">Download PDF</button>
+            <button id="btnRegisterEvents" class="btn rounded-2xl px-5 py-3 font-semibold text-white">Register for Events</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="schedule" class="py-14 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex items-end justify-between gap-6 flex-wrap">
+          <div>
+            <h2 class="title-font text-2xl sm:text-3xl neon">Schedule</h2>
+            <p class="mt-3 text-white/70 max-w-2xl">A crisp two-day plan. Timings can be updated by the committee.</p>
+          </div>
+          <div class="chip rounded-2xl px-4 py-2 text-sm text-white/70 border border-white/10">
+            Tip: Tap an item to add to your plan
+          </div>
+        </div>
+
+        <div class="mt-8 grid lg:grid-cols-2 gap-4">
+          <div class="glass rounded-3xl p-6 sm:p-8">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-xs text-white/60">Day 1</div>
+                <div class="mt-1 text-lg font-semibold">Tech Arena + Culture Night</div>
+              </div>
+              <div class="chip rounded-2xl px-3 py-2 text-xs text-white/75">On-Campus</div>
+            </div>
+
+            <div class="mt-6 space-y-3" id="day1">
+              <button class="schedule-item w-full text-left rounded-2xl border border-white/10 bg-white/5 p-4 hover:bg-white/6 transition" data-item="Inauguration & Keynote">
+                <div class="flex items-center justify-between gap-4">
+                  <div>
+                    <div class="text-sm font-semibold">Inauguration & Keynote</div>
+                    <div class="text-xs text-white/60">Welcome, rules, track selection</div>
+                  </div>
+                  <div class="text-xs text-white/60 tabular-nums">10:00</div>
+                </div>
+              </button>
+
+              <button class="schedule-item w-full text-left rounded-2xl border border-white/10 bg-white/5 p-4 hover:bg-white/6 transition" data-item="Code Red Sprint">
+                <div class="flex items-center justify-between gap-4">
+                  <div>
+                    <div class="text-sm font-semibold">Code Red Sprint</div>
+                    <div class="text-xs text-white/60">Round 1 + Round 2</div>
+                  </div>
+                  <div class="text-xs text-white/60 tabular-nums">11:30</div>
+                </div>
+              </button>
+
+              <button class="schedule-item w-full text-left rounded-2xl border border-white/10 bg-white/5 p-4 hover:bg-white/6 transition" data-item="Workshops (Design / AI / Web)">
+                <div class="flex items-center justify-between gap-4">
+                  <div>
+                    <div class="text-sm font-semibold">Workshops (Design / AI / Web)</div>
+                    <div class="text-xs text-white/60">Hands-on lab sessions</div>
+                  </div>
+                  <div class="text-xs text-white/60 tabular-nums">14:00</div>
+                </div>
+              </button>
+
+              <button class="schedule-item w-full text-left rounded-2xl border border-white/10 bg-white/5 p-4 hover:bg-white/6 transition" data-item="Culture Night: Stage Storm + Neon Jam">
+                <div class="flex items-center justify-between gap-4">
+                  <div>
+                    <div class="text-sm font-semibold">Culture Night: Stage Storm + Neon Jam</div>
+                    <div class="text-xs text-white/60">Main stage performances</div>
+                  </div>
+                  <div class="text-xs text-white/60 tabular-nums">18:30</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <div class="glass rounded-3xl p-6 sm:p-8">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-xs text-white/60">Day 2</div>
+                <div class="mt-1 text-lg font-semibold">Hawkins Quest + Finals</div>
+              </div>
+              <div class="chip rounded-2xl px-3 py-2 text-xs text-white/75">On-Campus</div>
+            </div>
+
+            <div class="mt-6 space-y-3" id="day2">
+              <button class="schedule-item w-full text-left rounded-2xl border border-white/10 bg-white/5 p-4 hover:bg-white/6 transition" data-item="Mini Hack (6H)">
+                <div class="flex items-center justify-between gap-4">
+                  <div>
+                    <div class="text-sm font-semibold">Mini Hack (6H)</div>
+                    <div class="text-xs text-white/60">Build + mentor checkpoints</div>
+                  </div>
+                  <div class="text-xs text-white/60 tabular-nums">10:00</div>
+                </div>
+              </button>
+
+              <button class="schedule-item w-full text-left rounded-2xl border border-white/10 bg-white/5 p-4 hover:bg-white/6 transition" data-item="Hawkins Quest (Campus Hunt)">
+                <div class="flex items-center justify-between gap-4">
+                  <div>
+                    <div class="text-sm font-semibold">Hawkins Quest (Campus Hunt)</div>
+                    <div class="text-xs text-white/60">Puzzle checkpoints + finale</div>
+                  </div>
+                  <div class="text-xs text-white/60 tabular-nums">12:30</div>
+                </div>
+              </button>
+
+              <button class="schedule-item w-full text-left rounded-2xl border border-white/10 bg-white/5 p-4 hover:bg-white/6 transition" data-item="Cosplay: Hawkins Edition">
+                <div class="flex items-center justify-between gap-4">
+                  <div>
+                    <div class="text-sm font-semibold">Cosplay: Hawkins Edition</div>
+                    <div class="text-xs text-white/60">Ramp walk + judging</div>
+                  </div>
+                  <div class="text-xs text-white/60 tabular-nums">16:00</div>
+                </div>
+              </button>
+
+              <button class="schedule-item w-full text-left rounded-2xl border border-white/10 bg-white/5 p-4 hover:bg-white/6 transition" data-item="Valedictory + Prize Ceremony">
+                <div class="flex items-center justify-between gap-4">
+                  <div>
+                    <div class="text-sm font-semibold">Valedictory + Prize Ceremony</div>
+                    <div class="text-xs text-white/60">Winners + closing</div>
+                  </div>
+                  <div class="text-xs text-white/60 tabular-nums">18:30</div>
+                </div>
+              </button>
+            </div>
+
+            <div class="mt-6 rounded-2xl border border-white/10 bg-white/5 p-4">
+              <div class="text-xs text-white/60">Saved Schedule</div>
+              <div class="mt-1 text-sm text-white/85" id="savedSchedule">Tap items to add them here.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="py-14 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2 class="title-font text-2xl sm:text-3xl neon">FAQ</h2>
+        <p class="mt-3 text-white/70 max-w-2xl">Everything you need to know before you enter the portal.</p>
+
+        <div class="mt-8 grid lg:grid-cols-2 gap-4">
+          <details class="glass rounded-3xl p-6">
+            <summary class="cursor-pointer list-none flex items-center justify-between gap-4">
+              <span class="font-semibold">Who can participate?</span>
+              <span class="text-white/60">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-white/70">Students from any college can participate. Carry your college ID at check-in.</p>
+          </details>
+
+          <details class="glass rounded-3xl p-6">
+            <summary class="cursor-pointer list-none flex items-center justify-between gap-4">
+              <span class="font-semibold">Is there an entry fee?</span>
+              <span class="text-white/60">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-white/70">Fest pass can be free/paid depending on your committee plan. Replace the pass info in the registration modal.</p>
+          </details>
+
+          <details class="glass rounded-3xl p-6">
+            <summary class="cursor-pointer list-none flex items-center justify-between gap-4">
+              <span class="font-semibold">How do teams register?</span>
+              <span class="text-white/60">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-white/70">One member registers and adds teammates. Team-based events allow edits until the registration deadline.</p>
+          </details>
+
+          <details class="glass rounded-3xl p-6">
+            <summary class="cursor-pointer list-none flex items-center justify-between gap-4">
+              <span class="font-semibold">Certificates & prizes?</span>
+              <span class="text-white/60">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-white/70">Yes. Participation certificates for registered entries and prizes for winners/runner-ups per event.</p>
+          </details>
+        </div>
+
+        <div class="mt-10 glass rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <div class="text-xs text-white/60">Still have questions?</div>
+            <div class="mt-1 text-lg font-semibold">Contact the fest committee</div>
+            <p class="mt-2 text-sm text-white/70">We’ll respond quickly with details on passes, accommodation, and rules.</p>
+          </div>
+          <a href="#contact" class="btn rounded-2xl px-5 py-3 font-semibold text-white">Go to Contact</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="py-14 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-5 glass rounded-3xl p-6 sm:p-8">
+            <h2 class="title-font text-2xl sm:text-3xl neon">Contact</h2>
+            <p class="mt-3 text-white/70">Replace placeholders with official numbers/emails.</p>
+
+            <div class="mt-6 space-y-3">
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                <div class="text-xs text-white/60">Fest Coordinator</div>
+                <div class="mt-1 font-semibold">Your Name</div>
+                <div class="mt-1 text-sm text-white/70">+91 90000 00000</div>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                <div class="text-xs text-white/60">Email</div>
+                <div class="mt-1 text-sm text-white/70">strangenights@bcacollege.edu</div>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                <div class="text-xs text-white/60">Address</div>
+                <div class="mt-1 text-sm text-white/70">BCA College Campus, Your City, Your State</div>
+              </div>
+            </div>
+
+            <div class="mt-6 flex flex-wrap gap-2 text-xs text-white/60">
+              <span class="chip rounded-full px-3 py-1.5">Instagram</span>
+              <span class="chip rounded-full px-3 py-1.5">YouTube</span>
+              <span class="chip rounded-full px-3 py-1.5">WhatsApp</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 glass rounded-3xl p-6 sm:p-8">
+            <div class="flex items-start justify-between gap-6 flex-wrap">
+              <div>
+                <div class="text-xs text-white/60">Ready to enter?</div>
+                <div class="mt-1 text-lg font-semibold">Register for Fest Pass + Events</div>
+                <p class="mt-2 text-sm text-white/70">Fast form. You’ll get a confirmation summary on-screen.</p>
+              </div>
+              <button id="btnRegisterContact" class="btn rounded-2xl px-5 py-3 font-semibold text-white">Open Registration</button>
+            </div>
+
+            <div class="mt-6 rounded-2xl border border-white/10 bg-white/5 p-4">
+              <div class="text-xs text-white/60">On-page demo</div>
+              <div class="mt-1 text-sm text-white/80">This page stores your plan in your browser (local-only) and does not send data anywhere.</div>
+            </div>
+
+            <div class="mt-6">
+              <div class="text-sm font-semibold">Location Preview</div>
+              <div class="mt-3 rounded-3xl overflow-hidden border border-white/10 bg-white/5">
+                <iframe
+                  title="Map"
+                  class="w-full h-72"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  src="https://www.openstreetmap.org/export/embed.html?bbox=72.800%2C18.900%2C72.950%2C19.050&amp;layer=mapnik">
+                </iframe>
+              </div>
+              <div class="mt-2 text-xs text-white/55">Update map bounding box to your city/campus.</div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="mt-10 pt-8 border-t border-white/10 text-sm text-white/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div>© <span id="year"></span> BCA College • STRANGE NIGHTS (Fan-inspired theme)</div>
+          <div class="flex items-center gap-3">
+            <a class="hover:text-white transition" href="#top">Back to top</a>
+            <span class="text-white/30">•</span>
+            <button id="btnClear" class="hover:text-white transition">Clear saved plan</button>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Registration Modal -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="backdrop" id="modalBackdrop"></div>
+    <div class="panel px-4">
+      <div class="glass rounded-3xl p-6 sm:p-8">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <h3 id="modalTitle" class="title-font text-2xl neon">Registration</h3>
+            <p class="mt-2 text-sm text-white/70">Fill details to generate your pass summary (demo).</p>
+          </div>
+          <button id="btnClose" class="btn-ghost rounded-2xl px-3 py-2 text-sm text-white/80" aria-label="Close">
+            Close
+          </button>
+        </div>
+
+        <form id="regForm" class="mt-6 grid sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-1">
+            <label class="text-xs text-white/60">Full Name</label>
+            <input required class="field mt-2 w-full rounded-2xl px-4 py-3 text-sm text-white placeholder:text-white/40" name="name" placeholder="e.g., Ananya Sharma" />
+          </div>
+          <div class="sm:col-span-1">
+            <label class="text-xs text-white/60">College</label>
+            <input required class="field mt-2 w-full rounded-2xl px-4 py-3 text-sm text-white placeholder:text-white/40" name="college" placeholder="e.g., ABC Institute" />
+          </div>
+          <div class="sm:col-span-1">
+            <label class="text-xs text-white/60">Email</label>
+            <input required type="email" class="field mt-2 w-full rounded-2xl px-4 py-3 text-sm text-white placeholder:text-white/40" name="email" placeholder="you@email.com" />
+          </div>
+          <div class="sm:col-span-1">
+            <label class="text-xs text-white/60">Phone</label>
+            <input required class="field mt-2 w-full rounded-2xl px-4 py-3 text-sm text-white placeholder:text-white/40" name="phone" placeholder="+91 XXXXX XXXXX" />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="text-xs text-white/60">Select Tracks</label>
+            <div class="mt-2 grid sm:grid-cols-3 gap-2">
+              <label class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white/80 cursor-pointer hover:bg-white/6 transition flex items-center gap-3">
+                <input type="checkbox" class="accent-red-500" name="tracks" value="Tech Arena" checked>
+                Tech Arena
+              </label>
+              <label class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white/80 cursor-pointer hover:bg-white/6 transition flex items-center gap-3">
+                <input type="checkbox" class="accent-red-500" name="tracks" value="Cultural Night" checked>
+                Cultural Night
+              </label>
+              <label class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white/80 cursor-pointer hover:bg-white/6 transition flex items-center gap-3">
+                <input type="checkbox" class="accent-red-500" name="tracks" value="Hawkins Quest">
+                Hawkins Quest
+              </label>
+            </div>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="text-xs text-white/60">Notes (optional)</label>
+            <textarea class="field mt-2 w-full rounded-2xl px-4 py-3 text-sm text-white placeholder:text-white/40 min-h-[96px]" name="notes" placeholder="Accommodation, team details, etc."></textarea>
+          </div>
+
+          <div class="sm:col-span-2 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
+            <div class="text-xs text-white/55">By registering, you agree to event rules & campus guidelines.</div>
+            <button class="btn rounded-2xl px-5 py-3 font-semibold text-white" type="submit">Generate Pass</button>
+          </div>
+        </form>
+
+        <div id="passBox" class="mt-6 hidden rounded-3xl border border-white/10 bg-white/5 p-5">
+          <div class="flex items-center justify-between gap-3 flex-wrap">
+            <div>
+              <div class="text-xs text-white/60">Your Pass</div>
+              <div class="mt-1 text-lg font-semibold">STRANGE NIGHTS • Entry Pass</div>
+            </div>
+            <div class="chip rounded-2xl px-3 py-2 text-xs text-white/80">Demo</div>
+          </div>
+          <div class="mt-4 grid sm:grid-cols-2 gap-3 text-sm">
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+              <div class="text-xs text-white/60">Name</div>
+              <div class="mt-1 font-semibold" id="pName">—</div>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+              <div class="text-xs text-white/60">College</div>
+              <div class="mt-1 font-semibold" id="pCollege">—</div>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+              <div class="text-xs text-white/60">Tracks</div>
+              <div class="mt-1 font-semibold" id="pTracks">—</div>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+              <div class="text-xs text-white/60">Pass ID</div>
+              <div class="mt-1 font-semibold tabular-nums" id="pId">—</div>
+            </div>
+          </div>
+          <div class="mt-4 flex flex-col sm:flex-row gap-3">
+            <button id="btnCopy" class="btn-ghost rounded-2xl px-5 py-3 font-semibold text-white/85">Copy Summary</button>
+            <button id="btnDone" class="btn rounded-2xl px-5 py-3 font-semibold text-white">Done</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Stars background (lightweight)
+    (function(){
+      const c = document.getElementById('stars');
+      const ctx = c.getContext('2d');
+      let w, h, dpr;
+      let stars = [];
+      const N = 180;
+
+      function resize(){
+        dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+        w = c.width = Math.floor(innerWidth * dpr);
+        h = c.height = Math.floor(innerHeight * dpr);
+        c.style.width = innerWidth + 'px';
+        c.style.height = innerHeight + 'px';
+        stars = Array.from({length:N}, () => ({
+          x: Math.random()*w,
+          y: Math.random()*h,
+          r: (Math.random()*1.4 + 0.4) * dpr,
+          a: Math.random()*0.65 + 0.15,
+          v: (Math.random()*0.25 + 0.05) * dpr
+        }));
+      }
+      function draw(){
+        ctx.clearRect(0,0,w,h);
+        // subtle nebula streak
+        const g = ctx.createLinearGradient(0,0,w,h);
+        g.addColorStop(0,'rgba(255,31,61,0.06)');
+        g.addColorStop(.5,'rgba(56,189,248,0.05)');
+        g.addColorStop(1,'rgba(255,31,61,0.02)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0,0,w,h);
+
+        for(const s of stars){
+          s.y += s.v;
+          if(s.y > h + 10){ s.y = -10; s.x = Math.random()*w; }
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(255,255,255,${s.a})`;
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+      window.addEventListener('resize', resize, {passive:true});
+      resize(); draw();
+    })();
+
+    // Mobile menu
+    const btnMenu = document.getElementById('btnMenu');
+    const mobileMenu = document.getElementById('mobileMenu');
+    btnMenu?.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    // Upside Down toggle
+    const btnUpside = document.getElementById('btnUpside');
+    btnUpside?.addEventListener('click', () => {
+      document.body.classList.toggle('upside');
+    });
+
+    // Countdown (set target date near future by default; update as needed)
+    const festStart = new Date();
+    festStart.setDate(festStart.getDate() + 18);
+    festStart.setHours(10,0,0,0);
+
+    const countdownEl = document.getElementById('countdown');
+    function pad(n){ return String(n).padStart(2,'0'); }
+    function tick(){
+      const now = new Date();
+      let diff = festStart - now;
+      if(diff < 0) diff = 0;
+      const s = Math.floor(diff/1000);
+      const days = Math.floor(s / 86400);
+      const hrs = Math.floor((s % 86400) / 3600);
+      const mins = Math.floor((s % 3600) / 60);
+      const secs = s % 60;
+      countdownEl.textContent = `${days}d ${pad(hrs)}h ${pad(mins)}m ${pad(secs)}s`;
+    }
+    setInterval(tick, 1000); tick();
+
+    // Planner summary
+    const planTech = document.getElementById('planTech');
+    const planCulture = document.getElementById('planCulture');
+    const planHunt = document.getElementById('planHunt');
+    const planSummary = document.getElementById('planSummary');
+
+    function updatePlanSummary(){
+      const items = [];
+      if(planTech?.checked) items.push('Tech Arena');
+      if(planCulture?.checked) items.push('Culture Night');
+      if(planHunt?.checked) items.push('Hawkins Quest');
+      planSummary.textContent = items.length ? items.join(' • ') : 'No events selected yet.';
+      localStorage.setItem('sn_plan', JSON.stringify(items));
+    }
+    [planTech, planCulture, planHunt].forEach(el => el?.addEventListener('change', updatePlanSummary));
+
+    const saved = JSON.parse(localStorage.getItem('sn_plan') || 'null');
+    if(Array.isArray(saved)){
+      if(planTech) planTech.checked = saved.includes('Tech Arena');
+      if(planCulture) planCulture.checked = saved.includes('Culture Night');
+      if(planHunt) planHunt.checked = saved.includes('Hawkins Quest');
+      updatePlanSummary();
+    } else {
+      updatePlanSummary();
+    }
+
+    // Event filters
+    const grid = document.getElementById('eventGrid');
+    function setFilter(cat){
+      document.querySelectorAll('#events .chip').forEach(b => {
+        if(b.id?.startsWith('filter')) b.classList.remove('text-white/80','border-white/15');
+        if(b.id?.startsWith('filter')) b.classList.add('text-white/60','border-white/10');
+      });
+      const activeId = cat === 'all' ? 'filterAll' : cat === 'tech' ? 'filterTech' : cat === 'culture' ? 'filterCulture' : 'filterFun';
+      const activeBtn = document.getElementById(activeId);
+      activeBtn?.classList.add('text-white/80','border-white/15');
+      activeBtn?.classList.remove('text-white/60','border-white/10');
+
+      grid?.querySelectorAll('.event-card').forEach(card => {
+        const ok = cat === 'all' ? true : card.dataset.cat === cat;
+        card.style.display = ok ? '' : 'none';
+      });
+    }
+    document.getElementById('filterAll')?.addEventListener('click', () => setFilter('all'));
+    document.getElementById('filterTech')?.addEventListener('click', () => setFilter('tech'));
+    document.getElementById('filterCulture')?.addEventListener('click', () => setFilter('culture'));
+    document.getElementById('filterFun')?.addEventListener('click', () => setFilter('fun'));
+    setFilter('all');
+
+    // Schedule saver
+    const savedScheduleEl = document.getElementById('savedSchedule');
+    function loadSavedSchedule(){
+      const items = JSON.parse(localStorage.getItem('sn_sched') || '[]');
+      savedScheduleEl.textContent = items.length ? items.join(' • ') : 'Tap items to add them here.';
+    }
+    loadSavedSchedule();
+
+    document.querySelectorAll('.schedule-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const text = btn.dataset.item;
+        const items = JSON.parse(localStorage.getItem('sn_sched') || '[]');
+        if(!items.includes(text)) items.push(text);
+        localStorage.setItem('sn_sched', JSON.stringify(items));
+        loadSavedSchedule();
+        btn.animate([{transform:'scale(1)'},{transform:'scale(1.01)'},{transform:'scale(1)'}], {duration: 220, easing:'ease-out'});
+      });
+    });
+
+    // Modal open/close
+    const modal = document.getElementById('modal');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const btnClose = document.getElementById('btnClose');
+
+    function openModal(){
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(){
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    [
+      'btnRegisterTop',
+      'btnRegisterHero',
+      'btnGetPassCard',
+      'btnRegisterAbout',
+      'btnRegisterEvents',
+      'btnRegisterContact'
+    ].forEach(id => document.getElementById(id)?.addEventListener('click', openModal));
+
+    modalBackdrop?.addEventListener('click', closeModal);
+    btnClose?.addEventListener('click', closeModal);
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+    });
+
+    // Registration form demo
+    const regForm = document.getElementById('regForm');
+    const passBox = document.getElementById('passBox');
+    const pName = document.getElementById('pName');
+    const pCollege = document.getElementById('pCollege');
+    const pTracks = document.getElementById('pTracks');
+    const pId = document.getElementById('pId');
+
+    function makeId(){
+      const a = Math.random().toString(16).slice(2,6).toUpperCase();
+      const b = Math.random().toString(16).slice(2,6).toUpperCase();
+      return `SN-${a}-${b}`;
+    }
+
+    regForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(regForm);
+      const tracks = fd.getAll('tracks');
+      pName.textContent = fd.get('name');
+      pCollege.textContent = fd.get('college');
+      pTracks.textContent = tracks.length ? tracks.join(', ') : '—';
+      pId.textContent = makeId();
+      passBox.classList.remove('hidden');
+      passBox.scrollIntoView({behavior:'smooth', block:'nearest'});
+    });
+
+    document.getElementById('btnCopy')?.addEventListener('click', async () => {
+      const text =
+        `STRANGE NIGHTS — BCA College National Fest\n` +
+        `Name: ${pName.textContent}\n` +
+        `College: ${pCollege.textContent}\n` +
+        `Tracks: ${pTracks.textContent}\n` +
+        `Pass ID: ${pId.textContent}\n`;
+      try{
+        await navigator.clipboard.writeText(text);
+        const btn = document.getElementById('btnCopy');
+        const old = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(()=>btn.textContent = old, 1200);
+      }catch(err){
+        alert('Copy not supported in this environment.');
+      }
+    });
+
+    document.getElementById('btnDone')?.addEventListener('click', closeModal);
+
+    // Brochure download (demo)
+document.getElementById('btnBrochure')?.addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = './abc.txt';  // ← Path to your PDF file
+    a.download = 'abc.txt';
+    a.click();
+});
+
+
+    // Clear storage
+    document.getElementById('btnClear')?.addEventListener('click', () => {
+      localStorage.removeItem('sn_plan');
+      localStorage.removeItem('sn_sched');
+      if(planTech) planTech.checked = true;
+      if(planCulture) planCulture.checked = true;
+      if(planHunt) planHunt.checked = false;
+      updatePlanSummary();
+      loadSavedSchedule();
+    });
+
+    // Top year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Quick planner button (just scroll to plan summary)
+    document.getElementById('btnAddToPlan')?.addEventListener('click', () => {
+      document.getElementById('planSummary')?.scrollIntoView({behavior:'smooth', block:'center'});
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stranger Things</title>
+
+<!-- Google Font Similar to ITC Benguiat -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="st">
+    <div class="st-top">Stranger</div>
+    <div class="st-bottom">Things</div>
+    <div class="st-wel">Welcome !  to the upside down World</div>
+
+<div class="button-container">
+    <button class="p-button" onclick="activatePortal()">
+  <span class="btn-text">Enter Portal</span>
+  <div class="portal-effect"></div>
+  </button>
+</div>
+
+</div>
+
+
+
+
+<script>
+    function activatePortal() {
+            const rings = document.querySelectorAll('.portal-ring');
+            const core = document.querySelector('.portal-core');
+            window.location.href = "teliport.html";
+        }
+</script>
+</body>
+</html>
