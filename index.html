@@ -8,7 +8,216 @@
 <!-- Google Font Similar to ITC Benguiat -->
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="style.css">
+<styles>
+    
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    width: 100%;
+    font-family: 'Cinzel', serif;
+    background-image: url("desktop.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.st {
+    text-align: center;
+    text-transform: uppercase;
+    color: #1a0704;
+    letter-spacing: -2px;
+}
+
+.st-top {
+    font-size: 8rem;
+    font-weight: 900;
+    text-shadow:
+        -2px -2px 2px #ed2b12,
+         2px -2px 2px #ed2b12,
+        -2px  2px 2px #ed2b12,
+         2px  2px 2px #ed2b12,
+         0 0 20px #630100,
+         0 0 40px #450100;
+}
+
+.st-bottom {
+    font-size: 4rem;
+    margin-top: -20px;
+    letter-spacing: 6px;
+    text-shadow:
+        -1px -1px 2px #ed2b12,
+         1px -1px 2px #ed2b12,
+        -1px  1px 2px #ed2b12,
+         1px  1px 2px #ed2b12,
+         0 0 10px #630100;
+}
+
+.st-top{
+    color: #1a0000;
+    font-size: 8rem;
+    font-weight: bold;
+    text-align: center;
+    animation: glow 2s ease-in-out infinite alternate;
+    
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 
+            0 0 10px #fff,
+            0 0 20px #fff,
+            0 0 30px #ed2b12;
+    }
+    to {
+        text-shadow: 
+            0 0 20px #ed2b12,
+            0 0 30px rgb(85, 35, 15),
+            0 0 40px rgb(53, 19, 9),
+            0 0 50px rgb(41, 10, 9);
+    }
+}
+
+.st-bottom{
+    color: #1a0000;
+    font-size: 5rem;
+    font-weight: bold;
+    text-align: center;
+    animation: glow 2s ease-in-out infinite alternate;
+    
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 
+            0 0 10px #fff,
+            0 0 20px #fff,
+            0 0 30px #ed2b12;
+    }
+    to {
+        text-shadow: 
+            0 0 20px #ed2b12,
+            0 0 30px rgb(85, 35, 15),
+            0 0 40px rgb(53, 19, 9),
+            0 0 50px rgb(41, 10, 9);
+    }
+}
+
+
+.st-wel{
+    color: #1a0000;
+    font-size: 2rem;
+    font-weight: bold;
+    text-align: center;
+    animation: glow 2s ease-in-out infinite alternate;
+    
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 
+            0 0 10px #fff,
+            0 0 20px #fff,
+            0 0 30px #ed2b12;
+    }
+    to {
+        text-shadow: 
+            0 0 20px #ed2b12,
+            0 0 30px rgb(85, 35, 15),
+            0 0 40px rgb(53, 19, 9),
+            0 0 50px rgb(41, 10, 9);
+    }
+}
+
+.button-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 30px;
+    padding: 20px;
+}
+
+/* Ensure button stays centered */
+.p-button {
+    border-radius: 50px;
+    width: 190px;
+    height: 100px;
+    font-size: 30px;
+    background-image: url("button.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #180202;
+    border: none;
+    cursor: pointer;
+    position: relative;
+}
+
+.btn-text{
+    color: #1a0000;
+    font-size: 2rem;
+    font-weight: bold;
+    text-align: center;
+    animation: glow1 2s ease-in-out infinite alternate;
+    
+}
+
+@keyframes glow1 {
+    from {
+        text-shadow: 
+            0 0 10px #440e0e,
+            0 0 20px #721919,
+            0 0 30px #ed2b12;
+    }
+    to {
+        text-shadow: 
+           
+            0 0 30px rgb(85, 35, 15),
+            0 0 40px rgb(53, 19, 9),
+            0 0 50px rgb(41, 10, 9);
+    }
+}
+/* Mobile */
+@media (max-width: 768px) {
+    body {
+        background-image: url("lp.jpeg");
+    }
+
+    .st-top {
+        font-size: 3.5rem;
+    }
+
+    .st-bottom {
+        font-size: 2rem;
+    }
+
+    .st-wel{
+        font-size: 1rem;
+    }
+
+     .button-container {
+        margin-top: 20px;
+        padding: 15px;
+    }
+    
+    .p-button {
+        width: 160px;
+        height: 80px;
+        font-size: 24px;
+    }
+}
+
+</styles>
 </head>
 
 <body>
